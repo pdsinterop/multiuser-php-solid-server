@@ -17,8 +17,8 @@
     "require": {
         "league/flysystem-local": "^3.35",
         "league/mime-type-detection": "^1.17",
-        "pdsinterop/solid-auth": "v0.16.0",
-        "pdsinterop/solid-crud": "v0.10.0",
+        "pdsinterop/solid-auth": "^0.16",
+        "pdsinterop/solid-crud": "^0.10",
         "phpmailer/phpmailer": "^6.10",
         "phpseclib/bcmath_compat": "^2.0",
         "phrity/websocket": "^3.5",
