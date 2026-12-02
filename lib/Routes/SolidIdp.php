@@ -50,7 +50,7 @@ class SolidIdp
 				\Lcobucci\JWT\Signer\Key\InMemory::plainText($keys['privateKey'])
 			);
 
-			} else if (isset($_GET['request'])) {
+			if (isset($_GET['request'])) {
 				$token = $jwtConfig->parser()->parse($_GET['request']);
 				$_SESSION['nonce'] = $token->claims()->get('nonce');
 			}
