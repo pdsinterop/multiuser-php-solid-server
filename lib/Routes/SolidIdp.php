@@ -210,7 +210,7 @@ class SolidIdp
 			break;
 		}
 
-		$httpDpop = $request->getServerParams()['HTTP_DPOP'];
+		$httpDpop = $request->getServerParams()['HTTP_DPOP'] ?? null;
 
 		$response = $authServer->respondToAccessTokenRequest($request);
 
