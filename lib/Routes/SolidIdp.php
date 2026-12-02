@@ -50,8 +50,6 @@ class SolidIdp
 				\Lcobucci\JWT\Signer\Key\InMemory::plainText($keys['privateKey'])
 			);
 
-			if (isset($_GET['nonce'])) {
-				$_SESSION['nonce'] = $_GET['nonce'];
 			} else if (isset($_GET['request'])) {
 				$token = $jwtConfig->parser()->parse($_GET['request']);
 				$_SESSION['nonce'] = $token->claims()->get('nonce');
@@ -62,6 +60,9 @@ class SolidIdp
 					$getVars['redirect_uri'] = $token->claims()->get("redirect_uri");
 				}
 			}
+		}
+		if (isset($_GET['nonce'])) {
+			$_SESSION['nonce'] = $_GET['nonce'];
 		}
 
 		$requestFactory = new \Laminas\Diactoros\ServerRequestFactory();
