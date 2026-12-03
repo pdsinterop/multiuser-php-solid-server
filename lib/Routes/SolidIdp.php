@@ -50,10 +50,8 @@ class SolidIdp
 				\Lcobucci\JWT\Signer\Key\InMemory::plainText($keys['privateKey'])
 			);
 
-			if (isset($_GET['request'])) {
-				$token = $jwtConfig->parser()->parse($_GET['request']);
-				$_SESSION['nonce'] = $token->claims()->get('nonce');
-			}
+			$token = $jwtConfig->parser()->parse($_GET['request']);
+			$_SESSION['nonce'] = $token->claims()->get('nonce');
 
 			if (!isset($getVars["redirect_uri"])) {
 				if (isset($token)) {
