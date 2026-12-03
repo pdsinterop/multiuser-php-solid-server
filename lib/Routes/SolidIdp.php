@@ -50,8 +50,12 @@ class SolidIdp
 				\Lcobucci\JWT\Signer\Key\InMemory::plainText($keys['privateKey'])
 			);
 
-			$token = $jwtConfig->parser()->parse($_GET['request']);
-			$_SESSION['nonce'] = $token->claims()->get('nonce');
+			try {
+				$token = $jwtConfig->parser()->parse($_GET['request']);
+				$_SESSION['nonce'] = $token->claims()->get('nonce');
+			} catch (\Lcobucci\JWT\Token\InvalidTokenStructure $e) {
+				// request did not parse, so we skip the nonce from there;
+			}
 
 			if (!isset($getVars["redirect_uri"])) {
 				if (isset($token)) {
