@@ -129,7 +129,8 @@ class Server
 			'key_ops' => ['verify']
 		];
 		$dpop->keyCache = [BASEURL => [$serverJwk]];
-		if (defined('ALLOW_INSECURE_TLS') && (ALLOW_INSECURE_TLS === true)) { // used in the CI with self-signed certificates;
+		if (defined('ALLOW_INSECURE_TLS') && (ALLOW_INSECURE_TLS === true)) {
+			// used in the CI with self-signed certificates;
 			$dpop->allowInsecureTls();
 		}
 		return $dpop;
@@ -161,7 +162,8 @@ class Server
 			'key_ops' => ['verify']
 		];
 		$bearer->keyCache = [BASEURL => [$serverJwk]];
-		if (defined('ALLOW_INSECURE_TLS') && (ALLOW_INSECURE_TLS === true)) { // used in the CI with self-signed certificates;
+		if (defined('ALLOW_INSECURE_TLS') && (ALLOW_INSECURE_TLS === true)) {
+			// used in the CI with self-signed certificates;
 			$dpop->allowInsecureTls();
 		}
 		return $bearer;
