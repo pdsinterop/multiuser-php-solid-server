@@ -124,12 +124,12 @@ class Server
 		$serverJwk = [
 			'alg' => 'RS256',
 			'kty' => 'RSA',
-			'n' => Base64Url::encode($keyInfo['rsa']['n']),
-			'e' => Base64Url::encode($keyInfo['rsa']['e']),
+			'n' => Util::base64_url_encode($keyInfo['rsa']['n']),
+			'e' => Util::base64_url_encode($keyInfo['rsa']['e']),
 			'key_ops' => ['verify']
 		];
 		$dpop->keyCache = [BASEURL => [$serverJwk]];
-		if (ALLOW_INSECURE_TLS == 1) { // used in the CI with self-signed certificates;
+		if (defined(ALLOW_INSECURE_TLS) && (ALLOW_INSECURE_TLS === true)) { // used in the CI with self-signed certificates;
 			$dpop->allowInsecureTls();
 		}
 		return $dpop;
@@ -156,12 +156,12 @@ class Server
 		$serverJwk = [
 			'alg' => 'RS256',
 			'kty' => 'RSA',
-			'n' => Base64Url::encode($keyInfo['rsa']['n']),
-			'e' => Base64Url::encode($keyInfo['rsa']['e']),
+			'n' => Util::base64_url_encode::encode($keyInfo['rsa']['n']),
+			'e' => Util::base64_url_encode::encode($keyInfo['rsa']['e']),
 			'key_ops' => ['verify']
 		];
 		$bearer->keyCache = [BASEURL => [$serverJwk]];
-		if (ALLOW_INSECURE_TLS == 1) { // used in the CI with self-signed certificates;
+		if (defined(ALLOW_INSECURE_TLS) && (ALLOW_INSECURE_TLS === true)) { // used in the CI with self-signed certificates;
 			$dpop->allowInsecureTls();
 		}
 		return $bearer;

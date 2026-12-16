@@ -28,4 +28,4 @@
 
 	const MINIMUM_PASSWORD_ENTROPY = 15;
 	const BANNED_PASSWORDS = [];
-	const ALLOW_INSECURE_TLS = 1;
+	const ALLOW_INSECURE_TLS = true;
