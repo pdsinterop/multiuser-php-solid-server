@@ -157,8 +157,8 @@ class Server
 		$serverJwk = [
 			'alg' => 'RS256',
 			'kty' => 'RSA',
-			'n' => Util::base64_url_encode::encode($keyInfo['rsa']['n']),
-			'e' => Util::base64_url_encode::encode($keyInfo['rsa']['e']),
+			'n' => Util::base64_url_encode($keyInfo['rsa']['n']),
+			'e' => Util::base64_url_encode($keyInfo['rsa']['e']),
 			'key_ops' => ['verify']
 		];
 		$bearer->keyCache = [BASEURL => [$serverJwk]];
