@@ -117,7 +117,23 @@ class Server
 			}
 		);
 		$jtiValidator = new JtiValidator($replayDetector);
-		return new DPop($jtiValidator);
+		$dpop = new DPop($jtiValidator);
+		$keys = self::getKeys();
+		$publicKey = $keys['publicKey'];
+		$keyInfo = \openssl_pkey_get_details(\openssl_pkey_get_public($publicKey));
+		$serverJwk = [
+			'alg' => 'RS256',
+			'kty' => 'RSA',
+			'n' => Util::base64_url_encode($keyInfo['rsa']['n']),
+			'e' => Util::base64_url_encode($keyInfo['rsa']['e']),
+			'key_ops' => ['verify']
+		];
+		$dpop->keyCache = [BASEURL => [$serverJwk]];
+		if (defined('ALLOW_INSECURE_TLS') && (ALLOW_INSECURE_TLS === true)) {
+			// used in the CI with self-signed certificates;
+			$dpop->allowInsecureTls();
+		}
+		return $dpop;
 	}
 
 	public static function getBearer()
@@ -134,7 +150,23 @@ class Server
 			}
 		);
 		$jtiValidator = new JtiValidator($replayDetector);
-		return new Bearer($jtiValidator);
+		$bearer = new Bearer($jtiValidator);
+		$keys = self::getKeys();
+		$publicKey = $keys['publicKey'];
+		$keyInfo = \openssl_pkey_get_details(\openssl_pkey_get_public($publicKey));
+		$serverJwk = [
+			'alg' => 'RS256',
+			'kty' => 'RSA',
+			'n' => Util::base64_url_encode($keyInfo['rsa']['n']),
+			'e' => Util::base64_url_encode($keyInfo['rsa']['e']),
+			'key_ops' => ['verify']
+		];
+		$bearer->keyCache = [BASEURL => [$serverJwk]];
+		if (defined('ALLOW_INSECURE_TLS') && (ALLOW_INSECURE_TLS === true)) {
+			// used in the CI with self-signed certificates;
+			$dpop->allowInsecureTls();
+		}
+		return $bearer;
 	}
 
 	public static function getEndpoints()
